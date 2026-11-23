@@ -6,7 +6,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const checkout = path.join(root, ".sites-profile");
 const directory = path.join(checkout, "dist");
 const manifestPath = path.join(checkout, ".openai", "hosting.json");
-const pages = ["index.html", "toybox.html", "boundary.html"];
+const pages = ["index.html", "toybox.html", "boundary.html", "conditions.html"];
 const assets = [
   "style.css", "scene.js", "script.js", "theme.js",
   "assets/favicon.svg", "assets/threshold-room.png",

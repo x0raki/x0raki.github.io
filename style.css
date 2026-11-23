@@ -1323,9 +1323,10 @@ body.observation-mode .section-link {
   letter-spacing: 0.1em;
 }
 
-.boundary-text p:nth-child(4),
-.boundary-text p:nth-child(15),
-.boundary-text p:nth-child(19) {
+.boundary-text--original p:nth-child(4),
+.boundary-text--original p:nth-child(15),
+.boundary-text--original p:nth-child(19),
+.boundary-text .boundary-emphasis {
   margin: 2.1em 0;
   border-top: 1px solid rgba(142, 49, 45, 0.28);
   border-bottom: 1px solid rgba(142, 49, 45, 0.2);
@@ -1355,6 +1356,28 @@ body.observation-mode .section-link {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 6px;
+}
+
+.boundary-footer nav {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+
+.conditions-page {
+  --boundary-blue: #48636e;
+}
+
+.conditions-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 1.5em;
+}
+
+.conditions-page .boundary-header p,
+.conditions-page .boundary-rail dd,
+.conditions-page .boundary-text p::before {
+  color: var(--boundary-blue);
 }
 
 /* Toybox */
@@ -1656,6 +1679,18 @@ body.observation-mode .section-link {
     padding-top: 44px;
   }
 
+  .conditions-page .boundary-text {
+    padding-left: 28px;
+  }
+
+  .conditions-page .boundary-text::before {
+    left: 0;
+  }
+
+  .conditions-page .boundary-text p::before {
+    left: -3.6em;
+  }
+
   .primary-links,
   .link-grid,
   .likes-grid {
@@ -1854,6 +1889,10 @@ body.observation-mode .section-link {
 
   .boundary-title-block h1 {
     font-size: clamp(2.6rem, 14vw, 4.5rem);
+  }
+
+  .conditions-page .boundary-title-block h1 {
+    font-size: clamp(2.2rem, 11vw, 4.5rem);
   }
 
   .boundary-text {
@@ -2122,9 +2161,10 @@ body.observation-mode .section-link {
 }
 
 :root[data-theme="dark"] .boundary-title-block h1,
-:root[data-theme="dark"] .boundary-text p:nth-child(4),
-:root[data-theme="dark"] .boundary-text p:nth-child(15),
-:root[data-theme="dark"] .boundary-text p:nth-child(19),
+:root[data-theme="dark"] .boundary-text--original p:nth-child(4),
+:root[data-theme="dark"] .boundary-text--original p:nth-child(15),
+:root[data-theme="dark"] .boundary-text--original p:nth-child(19),
+:root[data-theme="dark"] .boundary-text .boundary-emphasis,
 :root[data-theme="dark"] .boundary-text p:last-child {
   color: var(--ink);
 }

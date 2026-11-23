@@ -13,6 +13,7 @@
 | [`index.html`](./index.html) | プロフィール、創作、音楽、Webツール、外部リンク |
 | [`toybox.html`](./toybox.html) | 小説、映画、音楽など、具体的な好きなものの棚 |
 | [`boundary.html`](./boundary.html) | 「境界生成的な固有意識観」を記した隠しページ |
+| [`conditions.html`](./conditions.html) | 「意識の成立条件」を記した、境界ページに続く隠しページ |
 
 ## Structure
 
@@ -24,6 +25,7 @@
 │   ├── threshold-corridor.jpg
 │   └── threshold-atrium.jpg
 ├── boundary.html
+├── conditions.html
 ├── index.html
 ├── scene.js
 ├── script.js
@@ -49,6 +51,7 @@ python3 -m http.server 4173
 - プロフィール、代表作、音楽、Webツール、リンク: [`index.html`](./index.html)
 - 好きなものの一覧: [`toybox.html`](./toybox.html)
 - 境界生成的な固有意識観: [`boundary.html`](./boundary.html)
+- 意識の成立条件: [`conditions.html`](./conditions.html)
 - レイアウトとビジュアル: [`style.css`](./style.css)
 - トップページの風景選択: [`scene.js`](./scene.js)
 - トップページの隠し演出: [`script.js`](./script.js)
@@ -56,9 +59,9 @@ python3 -m http.server 4173
 
 `script.js` を更新した場合は、`index.html` 末尾にあるクエリ文字列も更新し、ブラウザキャッシュを切り替えます。
 
-`style.css` を更新した場合も、全3ページのCSS参照のクエリ文字列を揃えて更新します。
+`style.css` を更新した場合も、全4ページのCSS参照のクエリ文字列を揃えて更新します。
 
-`theme.js` を更新した場合も、全3ページの参照クエリを揃えて更新します。初回は端末の配色設定に合わせ、手動で選んだ配色は `localStorage` に保存します。
+`theme.js` を更新した場合も、全4ページの参照クエリを揃えて更新します。初回は端末の配色設定に合わせ、手動で選んだ配色は `localStorage` に保存します。
 
 ### 改行・余白を保つために
 
@@ -67,10 +70,11 @@ python3 -m http.server 4173
 - トップの名前と紹介文は、`h1 span` と `.lead span` で行を分けています。音楽紹介の `.semantic-unit` は語句の途中での折り返しを防ぎ、媒体名の `<br />` は意図した改行を作っています。
 - プロフィールと詳細欄は、広い画面では見出し列を140px、列間を24pxに揃えています。620px以下では1列になります。
 - 620px以下のリンクカードと「好きなもの」の左右余白は18px、おもちゃ箱の一覧は16pxです。罫線を消す指定と余白を消す指定をまとめないでください。
-- 境界ページの本文には、段落番号に応じた強調（`.boundary-text p:nth-child(...)`）があります。段落の追加・分割・移動では、強調する文章がずれないか確認します。
+- 境界ページの強調は段落番号（`.boundary-text--original p:nth-child(...)`）で指定しています。段落の追加・分割・移動では、強調する文章がずれないか確認します。「意識の成立条件」では、強調したい段落に `boundary-emphasis` クラスを付けます。
+- トップページの隠し導線は境界ページへつながり、二つの考察は末尾のリンクで行き来できます。両ページに `noindex, nofollow` を指定しています。
 - 隠し演出の文言には、`script.js` がプロフィール項目の順序で指定している箇所があります。項目を並べ替える場合は、通常表示と演出中の両方を確認します。
 
-表示を変更するときは、同じ風景・配色・画面幅で変更前後を比較します。全3ページのライト／ダーク表示を、320・390・768・1280pxと、レイアウトが切り替わる620／621・920／921pxで確認します。横にはみ出していないことに加え、語句の折り返し、カード内の余白、罫線、詳細欄の展開も見ます。
+表示を変更するときは、同じ風景・配色・画面幅で変更前後を比較します。全4ページのライト／ダーク表示を、320・390・768・1280pxと、レイアウトが切り替わる620／621・920／921pxで確認します。横にはみ出していないことに加え、語句の折り返し、カード内の余白、罫線、詳細欄の展開も見ます。
 
 配色の切り替えと再読み込み後の保持、キーボードでの移動、観測点の3回クリックによる演出とEscapeキーでの復帰も確認します。JavaScript無効時の本文・リンクと、追加の風景画像を読み込めない場合の部屋への復帰は、関連する処理を変更した際に確認します。
 
@@ -80,7 +84,7 @@ python3 -m http.server 4173
 
 ### ChatGPT Sites mirror
 
-[https://profile.x0raki.chatgpt.site](https://profile.x0raki.chatgpt.site) に、同じ3ページ・画像・配色切り替え・隠し演出を一般公開しています。
+[ChatGPT Sitesのミラー](https://profile.x0raki.chatgpt.site) は、このリポジトリのページ・画像・配色切り替え・隠し演出を同じソースから反映する構成です。
 
 更新元はこのリポジトリ直下のHTML / CSS / JavaScriptと `assets/` です。Sites側だけを直接編集すると差分が生じるため、両方へ反映する変更は先に更新元へ適用します。
 
@@ -88,7 +92,7 @@ python3 -m http.server 4173
 node scripts/prepare-sites.mjs --origin https://profile.x0raki.chatgpt.site
 ```
 
-このコマンドは公開対象のファイルだけを `.sites-profile/dist/` へコピーします。本文・デザイン・画像を保持し、Sites版の `og:url` と `og:image` をSitesのURLに合わせます。検索向けの `canonical` はGitHub Pagesを引き続き指します。
+このコマンドは4ページと配信用の素材を `.sites-profile/dist/` へコピーします。ページを追加するときは、`scripts/prepare-sites.mjs` の `pages` も更新します。Sites版の `og:url` と `og:image` はSitesのURLに合わせ、`canonical` はGitHub Pagesを指します。
 
 `.sites-profile/` はGitHub側のGit管理から除外したSites専用チェックアウトです。`.sites-profile/.openai/hosting.json` に既存Siteの識別子と配信設定を保持し、Sitesの保存先では公開版のソースを履歴管理しています。
 
