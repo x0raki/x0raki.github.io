@@ -35,10 +35,6 @@
       </a>
       <nav class="site-nav" aria-label="おもちゃ箱内リンク">
         <a href="index.html">Home</a>
-        <a href="#novels">Novels</a>
-        <a href="#movies">Movies</a>
-        <a href="#games">Games</a>
-        <a href="#music">Music</a>
       </nav>
       <button class="theme-switch" type="button" aria-label="ダークモード" aria-pressed="false">
         <span class="theme-switch__track" aria-hidden="true">
@@ -55,22 +51,23 @@
         <p class="handle">toybox / favorites</p>
         <h1 id="toybox-title" tabindex="-1">おもちゃ箱</h1>
         <p class="toybox-lead">
-          具体的な好きなものを思い出すための棚。静かなプロフィールから少しだけ外れた、名前のある偏愛の置き場です。
+          具体的な好きなものを思い出すための棚。<span class="semantic-unit">静かなプロフィールから</span><span class="semantic-unit">少しだけ外れた、</span><span class="semantic-unit">名前のある偏愛の置き場です。</span>
         </p>
-        <nav class="toybox-index" aria-label="カテゴリ">
-          <a href="#writers">小説家</a>
-          <a href="#novels">小説</a>
-          <a href="#movies">映画</a>
-          <a href="#anime">アニメ</a>
-          <a href="#drama">ドラマ</a>
-          <a href="#manga">漫画</a>
-          <a href="#games">ゲーム</a>
-          <a href="#music">音楽</a>
-          <a href="#vtuber">VTuber</a>
-          <a href="#art">画家など</a>
-          <a href="#food">食べ物</a>
-        </nav>
       </section>
+
+      <nav class="toybox-index" aria-label="カテゴリ">
+        <a href="#writers">小説家</a>
+        <a href="#novels">小説</a>
+        <a href="#movies">映画</a>
+        <a href="#anime">アニメ</a>
+        <a href="#drama">ドラマ</a>
+        <a href="#manga">漫画</a>
+        <a href="#games">ゲーム</a>
+        <a href="#music">音楽</a>
+        <a href="#vtuber">VTuber</a>
+        <a href="#art">画家など</a>
+        <a href="#food">食べ物</a>
+      </nav>
 
       <section class="toybox-shelves" aria-label="好きなもの一覧">
         <article id="writers" class="toybox-category">
@@ -122,8 +119,8 @@
             <small>03</small>
             <h2>好きな映画</h2>
           </div>
-          <p><small>公開年は初公開年です。</small></p>
-          <ul class="toybox-list">
+          <p><small>好きな順に並べています。公開年は初公開年です。</small></p>
+          <ol class="toybox-list ranked-list">
             <li>『回路』<br /><small>監督：黒沢清／2001年</small></li>
             <li>『セブン』<br /><small>監督：デヴィッド・フィンチャー／1995年</small></li>
             <li>『CURE』<br /><small>監督：黒沢清／1997年</small></li>
@@ -154,7 +151,7 @@
             <li>『オーディション』<br /><small>監督：三池崇史／1999年</small></li>
             <li>『パプリカ』<br /><small>監督：今敏／2006年</small></li>
             <li>『エンゼル・ハート』<br /><small>監督：アラン・パーカー／1987年</small></li>
-          </ul>
+          </ol>
         </article>
 
         <article id="anime" class="toybox-category">

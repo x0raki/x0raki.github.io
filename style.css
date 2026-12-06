@@ -393,7 +393,7 @@ body.home::before {
 }
 
 /* The header spans the full width so it sits flush with the full-bleed scene. */
-html body.home .site-header {
+html body:is(.home, .toybox-page) .site-header {
   flex-direction: row;
   align-items: center;
   width: 100%;
@@ -402,12 +402,12 @@ html body.home .site-header {
   background: color-mix(in srgb, var(--paper) 88%, transparent);
 }
 
-.home .site-nav {
+:is(.home, .toybox-page) .site-nav {
   width: auto;
   margin-left: auto;
 }
 
-.home .site-header .theme-switch {
+:is(.home, .toybox-page) .site-header .theme-switch {
   position: static;
   margin-left: 0;
 }
@@ -1291,17 +1291,11 @@ body.observation-mode .section-link {
   --toybox-pink: #fae5df;
   --toybox-yellow: #efe3b5;
   min-height: 100vh;
-  background:
-    linear-gradient(90deg, rgba(167, 189, 203, 0.32) 0 8%, transparent 8% 84%, rgba(251, 231, 231, 0.48) 84%),
-    linear-gradient(180deg, #fbf8f5, #f1efea 62%, #f6f4f1);
+  background: var(--paper);
 }
 
 .toybox-page::before {
-  background-image:
-    linear-gradient(rgba(35, 35, 34, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(35, 35, 34, 0.045) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: linear-gradient(90deg, #000 0 18%, transparent 18% 78%, #000 78%);
+  content: none;
 }
 
 .toybox-main {
@@ -1313,28 +1307,13 @@ body.observation-mode .section-link {
 .toybox-hero {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(280px, 0.5fr);
-  gap: clamp(28px, 6vw, 78px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+  gap: clamp(20px, 4vw, 40px) clamp(28px, 6vw, 78px);
   align-items: end;
-  min-height: min(520px, calc(100vh - 160px));
+  min-height: min(440px, calc(100vh - 200px));
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line-strong);
   padding: clamp(42px, 7vw, 82px) 0 clamp(32px, 5vw, 54px);
-}
-
-.toybox-hero::before {
-  position: absolute;
-  right: min(5vw, 56px);
-  bottom: clamp(120px, 18vw, 190px);
-  width: min(38vw, 420px);
-  height: clamp(140px, 23vw, 260px);
-  border: 1px solid rgba(35, 35, 34, 0.14);
-  background:
-    linear-gradient(90deg, transparent 0 31%, rgba(35, 35, 34, 0.09) 31% 32%, transparent 32% 65%, rgba(35, 35, 34, 0.09) 65% 66%, transparent 66%),
-    linear-gradient(180deg, transparent 0 48%, rgba(35, 35, 34, 0.1) 48% 49%, transparent 49%),
-    linear-gradient(135deg, rgba(250, 229, 223, 0.44), rgba(199, 216, 210, 0.3));
-  content: "";
-  pointer-events: none;
 }
 
 .toybox-hero h1 {
@@ -1344,7 +1323,8 @@ body.observation-mode .section-link {
   max-width: max-content;
   border-top: 1px solid var(--line-strong);
   padding-top: 24px;
-  font-size: clamp(4.2rem, 10vw, 8rem);
+  font-size: clamp(3.4rem, 8vw, 6.5rem);
+  white-space: nowrap;
   font-weight: 500;
   line-height: 0.96;
 }
@@ -1357,7 +1337,8 @@ body.observation-mode .section-link {
 .toybox-lead {
   position: relative;
   z-index: 1;
-  grid-column: 1;
+  grid-column: 2;
+  grid-row: 2;
   max-width: 34em;
   font-family: var(--font-body);
   font-size: clamp(1rem, 1.4vw, 1.12rem);
@@ -1365,23 +1346,28 @@ body.observation-mode .section-link {
 }
 
 .toybox-index {
-  z-index: 1;
-  grid-column: 2;
-  grid-row: 2 / span 2;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-self: stretch;
-  border-top: 1px solid var(--line-strong);
-  border-left: 1px solid var(--line);
-  background: rgba(251, 248, 245, 0.62);
+  position: sticky;
+  top: 72px;
+  z-index: 5;
+  display: flex;
+  gap: 0 4px;
+  margin: 0 -10px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+  padding: 8px 0;
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  backdrop-filter: blur(12px);
   font-family: var(--font-body);
+  font-size: 0.95rem;
+  scrollbar-width: none;
 }
 
 .toybox-index a {
-  min-height: 48px;
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  padding: 14px 18px;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 10px;
   transition:
     background 160ms ease,
     color 160ms ease;
@@ -1402,9 +1388,8 @@ body.observation-mode .section-link {
 }
 
 .toybox-category {
-  scroll-margin-top: 96px;
+  scroll-margin-top: 48px;
   border-top: 1px solid var(--line-strong);
-  background: rgba(251, 248, 245, 0.42);
 }
 
 .toybox-category > p {
@@ -1446,7 +1431,7 @@ body.observation-mode .section-link {
 .toybox-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0;
+  gap: 0 clamp(24px, 4vw, 48px);
   margin: 0;
   padding: 0;
   font-family: var(--font-body);
@@ -1456,13 +1441,9 @@ body.observation-mode .section-link {
 .toybox-list li {
   min-height: 54px;
   border-bottom: 1px solid var(--line);
-  padding: 15px 20px;
+  padding: 15px 0;
   color: rgba(35, 35, 34, 0.82);
   line-height: 1.65;
-}
-
-.toybox-list li:nth-child(2n + 1) {
-  border-right: 1px solid var(--line);
 }
 
 .toybox-list a {
@@ -1483,13 +1464,29 @@ body.observation-mode .section-link {
   color: #2f5868;
 }
 
-.compact-list {
-  grid-template-columns: 1fr;
+.ranked-list {
+  counter-reset: rank;
 }
 
-.compact-list li,
-.compact-list li:nth-child(2n + 1) {
-  border-right: 0;
+.ranked-list li {
+  position: relative;
+  padding-left: 52px;
+  counter-increment: rank;
+}
+
+.ranked-list li::before {
+  position: absolute;
+  top: 18px;
+  left: 0;
+  color: var(--sign);
+  content: "No." counter(rank, decimal-leading-zero);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+
+.compact-list {
+  grid-template-columns: 1fr;
 }
 
 /* Responsive layout */
@@ -1601,17 +1598,9 @@ body.observation-mode .section-link {
     min-height: auto;
   }
 
-  .toybox-index {
+  .toybox-lead {
     grid-column: 1;
     grid-row: auto;
-  }
-
-  .toybox-hero::before {
-    top: 92px;
-    right: 0;
-    bottom: auto;
-    width: min(58vw, 360px);
-    opacity: 0.68;
   }
 
 }
@@ -1640,7 +1629,7 @@ body.observation-mode .section-link {
     min-height: 36px;
   }
 
-  html body.home .site-header {
+  html body:is(.home, .toybox-page) .site-header {
     min-height: 60px;
     padding-inline: 16px;
   }
@@ -1709,17 +1698,9 @@ body.observation-mode .section-link {
   }
 
   .toybox-index {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .toybox-index a {
-    padding: 12px 14px;
-  }
-
-  .toybox-list li,
-  .toybox-list li:nth-child(2n + 1) {
-    border-right: 0;
-    padding-inline: 16px;
+    top: 0;
+    margin: 0 -16px;
+    padding-inline: 6px;
   }
 
   .record-list a {
@@ -2003,28 +1984,11 @@ body.observation-mode .section-link {
   --toybox-mint: #55716d;
   --toybox-pink: #805d64;
   --toybox-yellow: #9d8e60;
-  background:
-    linear-gradient(90deg, rgba(55, 85, 101, 0.3) 0 8%, transparent 8% 84%, rgba(96, 66, 75, 0.25) 84%),
-    linear-gradient(180deg, #1b2933, #162129 62%, #1b252c);
+  background: var(--paper);
 }
 
-:root[data-theme="dark"] .toybox-page::before {
-  background-image:
-    linear-gradient(rgba(210, 229, 230, 0.065) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(210, 229, 230, 0.05) 1px, transparent 1px);
-}
-
-:root[data-theme="dark"] .toybox-hero::before {
-  border-color: var(--line);
-  background:
-    linear-gradient(90deg, transparent 0 31%, rgba(213, 230, 231, 0.11) 31% 32%, transparent 32% 65%, rgba(213, 230, 231, 0.11) 65% 66%, transparent 66%),
-    linear-gradient(180deg, transparent 0 48%, rgba(213, 230, 231, 0.12) 48% 49%, transparent 49%),
-    linear-gradient(135deg, rgba(120, 84, 92, 0.21), rgba(79, 111, 106, 0.22));
-}
-
-:root[data-theme="dark"] .toybox-index,
-:root[data-theme="dark"] .toybox-category {
-  background: rgba(37, 53, 62, 0.52);
+:root[data-theme="dark"] .toybox-index {
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
 }
 
 :root[data-theme="dark"] .toybox-index a:hover,
