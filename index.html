@@ -21,14 +21,11 @@
     <link rel="canonical" href="https://x0raki.github.io/" />
     <link rel="icon" href="assets/favicon.svg?v=3" type="image/svg+xml" />
     <script src="scene.js?v=1"></script>
-    <script src="theme.js?v=3"></script>
+    <script src="theme.js?v=4"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500&display=swap&text=%E3%82%89%E3%81%8D%E3%82%80%E3%81%BC%E3%82%93/%E9%96%93%E9%96%93%E9%97%87%E9%A4%A8%E5%86%85%E6%A1%88%E5%86%85%E6%AE%8B%E3%81%95%E3%82%8C%E3%81%9F"
-    />
-    <link rel="stylesheet" href="style.css?v=20261206-1" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="style.css?v=20261206-3" />
   </head>
   <body class="home">
     <a class="skip-link" href="#profile">本文へ移動</a>
@@ -78,7 +75,7 @@
           <li><a class="room-vacant" href="boundary.html" aria-label="境界生成的な固有意識観"></a></li>
           <li><a href="#tools"><span class="room-no">05</span><span class="room"><span class="room-name">作っているもの</span><small>Tools</small></span><span class="room-note">読書と執筆のための小さなWebツール</span></a></li>
           <li><a href="toybox.html"><span class="room-no">06</span><span class="room"><span class="room-name">おもちゃ箱</span><small>Toybox</small></span><span class="room-note">好きな小説、映画、音楽などの棚</span></a></li>
-          <li><a href="#links"><span class="room-no">07</span><span class="room"><span class="room-name">リンク</span><small>Links</small></span><span class="room-note">X、カクヨム、note、GitHubなど</span></a></li>
+          <li><a href="#links"><span class="room-no">07</span><span class="room"><span class="room-name">リンク</span><small>Links</small></span><span class="room-note">X、カクヨム、note、GitHub</span></a></li>
         </ol>
       </section>
 
@@ -233,20 +230,20 @@
           <p>Threshold</p>
           <h2 id="likes-title">好きなもの</h2>
         </div>
-        <div class="likes-grid">
-          <article>
-            <h3>物語</h3>
-            <p>本格ミステリ、ホラー、SF。バッドエンド。四大奇書や、一風変わったミステリ。メタフィクション。</p>
-          </article>
-          <article>
-            <h3>考えること</h3>
-            <p>AIと意識。読むこと、書くこと、道具との距離感。</p>
-          </article>
-          <article>
-            <h3>空間</h3>
-            <p>リミナルスペース、ドリームコア、ノスタルジーを感じる場所。無人の公共空間。</p>
-          </article>
-        </div>
+        <dl class="likes-list">
+          <div>
+            <dt>物語</dt>
+            <dd>本格ミステリ、ホラー、SF。バッドエンド。<span class="semantic-unit">四大奇書や、</span><span class="semantic-unit">一風変わったミステリ。</span><span class="semantic-unit">メタフィクション。</span></dd>
+          </div>
+          <div>
+            <dt>考えること</dt>
+            <dd>AIと意識。読むこと、書くこと、<span class="semantic-unit">道具との距離感。</span></dd>
+          </div>
+          <div>
+            <dt>空間</dt>
+            <dd>リミナルスペース、ドリームコア、<span class="semantic-unit">ノスタルジーを感じる場所。</span><span class="semantic-unit">無人の公共空間。</span></dd>
+          </div>
+        </dl>
         <a class="section-link" href="toybox.html">
           おもちゃ箱を見る
         </a>
@@ -257,46 +254,26 @@
           <p>Links</p>
           <h2 id="links-title">リンク</h2>
         </div>
-        <div class="link-grid">
-          <a class="link-card" href="https://x.com/x0raki" target="_blank" rel="noopener noreferrer">
+        <div class="record-list link-list">
+          <a href="https://x.com/x0raki" target="_blank" rel="noopener noreferrer">
             <small>X</small>
             <strong>@x0raki</strong>
             <span>日々の観測、読書、創作の断片。</span>
           </a>
-          <a class="link-card" href="https://kakuyomu.jp/users/x0raki" target="_blank" rel="noopener noreferrer">
+          <a href="https://kakuyomu.jp/users/x0raki" target="_blank" rel="noopener noreferrer">
             <small>Novel</small>
             <strong>カクヨム</strong>
-            <span>小説の置き場。書くのは自分が読みたいもの。</span>
+            <span>小説の置き場。書くのは<span class="semantic-unit">自分が読みたいもの。</span></span>
           </a>
-          <a class="link-card" href="https://note.com/x0raki" target="_blank" rel="noopener noreferrer">
+          <a href="https://note.com/x0raki" target="_blank" rel="noopener noreferrer">
             <small>Essay</small>
             <strong>note</strong>
             <span>記事や長めの感想の置き場。</span>
           </a>
-          <a class="link-card" href="https://suno.com/playlist/891c8ab1-869d-4107-9feb-cfc3fa5e88c2" target="_blank" rel="noopener noreferrer">
-            <small>Music</small>
-            <strong>awAI mayami</strong>
-            <span>Sunoで聴く、全6曲のプレイリスト「明滅」。</span>
-          </a>
-          <a class="link-card" href="https://awai-draft.netlify.app/" target="_blank" rel="noopener noreferrer">
-            <small>Tool</small>
-            <strong>AWAI Draft</strong>
-            <span>メモと原稿のあいだを預かる執筆環境。</span>
-          </a>
-          <a class="link-card" href="https://x0raki.github.io/reading-lamp/" target="_blank" rel="noopener noreferrer">
-            <small>Tool</small>
-            <strong>読書灯</strong>
-            <span>読書に入るための静かなタイマー。</span>
-          </a>
-          <a class="link-card" href="https://github.com/x0raki" target="_blank" rel="noopener noreferrer">
+          <a href="https://github.com/x0raki" target="_blank" rel="noopener noreferrer">
             <small>Archive</small>
             <strong>GitHub</strong>
-            <span>自作ツールと試作の記録。公開しているものだけ。</span>
-          </a>
-          <a class="link-card" href="toybox.html">
-            <small>Toybox</small>
-            <strong>おもちゃ箱</strong>
-            <span>思い出すために置いている、具体的な好きなものの棚。</span>
+            <span>自作ツールと試作の記録。<span class="semantic-unit">公開しているものだけ。</span></span>
           </a>
         </div>
       </section>
