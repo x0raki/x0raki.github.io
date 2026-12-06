@@ -9,14 +9,13 @@
   --mint: #d3e0d9;
   --pink: #fbe7e7;
   --ink: #232322;
-  --muted: #777b79;
+  --muted: #5f6462;
   --faint: #a7aaa6;
   --line: rgba(35, 35, 34, 0.16);
   --line-strong: rgba(35, 35, 34, 0.28);
   --shadow: rgba(48, 59, 75, 0.14);
   --sign: #4f6b78;
   --glow: rgba(250, 229, 223, 0.72);
-  --note: #5f6462;
   --font-display: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
   --font-body: "Hiragino Sans", "Yu Gothic", "YuGothic", "Noto Sans JP", sans-serif;
   --max: 1160px;
@@ -330,7 +329,7 @@ main,
 
 .handle {
   margin: 0;
-  color: #6d91a0;
+  color: var(--sign);
   font-size: 0.9rem;
 }
 
@@ -521,7 +520,7 @@ html body.home .site-header {
 }
 
 .room-note {
-  color: var(--note);
+  color: var(--muted);
   font-size: 0.875rem;
   line-height: 1.7;
 }
@@ -552,7 +551,7 @@ html body.home .site-header {
 
 .roman {
   margin: 18px 0 34px;
-  color: #819da8;
+  color: var(--sign);
   font-size: clamp(1rem, 2vw, 1.25rem);
 }
 
@@ -606,7 +605,7 @@ html body.home .site-header {
 .profile-more summary::after {
   content: "+";
   float: right;
-  color: #6d91a0;
+  color: var(--sign);
 }
 
 .profile-more[open] summary::after {
@@ -671,7 +670,7 @@ html body.home .site-header {
 
 .section-heading p {
   margin-bottom: 10px;
-  color: #7798a5;
+  color: var(--sign);
   font-size: 0.86rem;
 }
 
@@ -713,7 +712,7 @@ html body.home .site-header {
 }
 
 .record-list small {
-  color: #8da9b2;
+  color: var(--sign);
   font-size: 0.72rem;
 }
 
@@ -746,7 +745,7 @@ html body.home .site-header {
 
 .music-reading {
   margin-bottom: 22px;
-  color: #819da8;
+  color: var(--sign);
   font-family: var(--font-body);
   font-size: 0.84rem;
   letter-spacing: 0.14em;
@@ -1277,7 +1276,7 @@ body.observation-mode .section-link {
 /* Toybox */
 
 .toybox-page {
-  --toybox-blue: #6f99aa;
+  --toybox-blue: var(--sign);
   --toybox-mint: #c7d8d2;
   --toybox-pink: #fae5df;
   --toybox-yellow: #efe3b5;
@@ -1852,7 +1851,6 @@ body.observation-mode .section-link {
   --scene-edge: rgba(64, 75, 83, 0.36);
   --sign: #a9c4cc;
   --glow: rgba(103, 78, 87, 0.42);
-  --note: var(--muted);
 }
 
 :root[data-theme="dark"][data-scene="corridor"] {
