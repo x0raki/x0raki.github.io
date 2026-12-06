@@ -14,14 +14,20 @@
   --line: rgba(35, 35, 34, 0.16);
   --line-strong: rgba(35, 35, 34, 0.28);
   --shadow: rgba(48, 59, 75, 0.14);
+  --sign: #4f6b78;
+  --glow: rgba(250, 229, 223, 0.72);
+  --note: #5f6462;
   --max: 1160px;
   --scene-image: url("assets/threshold-room.png");
+  --scene-position: 50% 42%;
+  --scene-tint: linear-gradient(transparent, transparent);
   --scene-wash: rgba(211, 224, 217, 0.44);
   --scene-edge: rgba(216, 213, 208, 0.52);
 }
 
 :root[data-scene="corridor"] {
   --scene-image: url("assets/threshold-corridor.jpg");
+  --scene-position: 50% 38%;
   --paper: #edf2f4;
   --paper-soft: #f6f9fa;
   --scene-wash: rgba(180, 204, 219, 0.38);
@@ -30,6 +36,7 @@
 
 :root[data-scene="atrium"] {
   --scene-image: url("assets/threshold-atrium.jpg");
+  --scene-position: 50% 45%;
   --paper: #f4efed;
   --paper-soft: #fcf7f5;
   --scene-wash: rgba(228, 204, 202, 0.32);
@@ -233,24 +240,36 @@ main,
 
 .hero {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
-  align-items: stretch;
-  min-height: min(780px, calc(100vh - 128px));
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  background: var(--paper-soft);
-  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  width: 100vw;
+  min-height: clamp(540px, calc(100svh - 172px), 900px);
+  margin-inline: calc(50% - 50vw);
+  padding-bottom: clamp(28px, 4vw, 52px);
+  isolation: isolate;
 }
 
+/* The scene's floor dissolves into the page; the fade is the top layer so the dark tint never shows a seam. */
 .hero-image {
-  position: relative;
+  --fade-a: 52%;
+  --fade-b: 66%;
+  --fade-c: 78%;
+  --fade-d: 90%;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   overflow: hidden;
-  min-height: 520px;
   background:
-    linear-gradient(90deg, rgba(246, 244, 241, 0.08), rgba(246, 244, 241, 0.32)),
-    var(--scene-image) center / cover;
-  animation: image-arrival 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    linear-gradient(
+      180deg,
+      transparent 0 var(--fade-a),
+      color-mix(in srgb, var(--paper) 55%, transparent) var(--fade-b),
+      color-mix(in srgb, var(--paper) 92%, transparent) var(--fade-c),
+      var(--paper) var(--fade-d)
+    ),
+    var(--scene-tint),
+    var(--scene-image) var(--scene-position) / cover no-repeat;
+  animation: image-arrival 900ms ease both;
 }
 
 .hero-image::before,
@@ -262,11 +281,11 @@ main,
 
 .hero-copy {
   display: grid;
-  align-content: center;
-  justify-items: start;
-  gap: 24px;
-  min-width: 0;
-  padding: clamp(34px, 6vw, 76px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+  align-items: end;
+  gap: 20px 56px;
+  width: min(100% - 48px, var(--max));
+  margin: 0 auto;
 }
 
 .hero-copy > * {
@@ -289,7 +308,6 @@ main,
 @keyframes image-arrival {
   from {
     opacity: 0;
-    transform: scale(1.015);
   }
 }
 
@@ -341,7 +359,7 @@ h1 span {
   line-height: 1.9;
 }
 
-.lead span {
+.lead > span {
   display: block;
   overflow-wrap: anywhere;
 }
@@ -366,11 +384,153 @@ h1 span {
   font-size: 0.94rem;
 }
 
+body.home {
+  overflow-x: clip;
+  background: var(--paper);
+}
+
+body.home::before {
+  content: none;
+}
+
+/* The header spans the full width so it sits flush with the full-bleed scene. */
+html body.home .site-header {
+  flex-direction: row;
+  align-items: center;
+  width: 100%;
+  padding: 0 max(24px, calc((100% - var(--max)) / 2));
+  border-bottom-color: var(--line);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+}
+
+.home .site-nav {
+  width: auto;
+  margin-left: auto;
+}
+
+.home .site-header .theme-switch {
+  position: static;
+  margin-left: 0;
+}
+
+/* In observation mode the record replaces the lead and may sit over the scene. */
+.home .observation-note {
+  padding: 18px 20px;
+  background: color-mix(in srgb, var(--paper) 86%, transparent);
+}
+
+.hero h1,
+.guide h2 {
+  font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
+  font-weight: 500;
+}
+
+.hero h1 {
+  max-width: none;
+  font-size: clamp(2.25rem, 5.2vw, 3.75rem);
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+}
+
+.hero h1 span {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.hero-slash {
+  color: var(--sign);
+}
+
+.home .lead {
+  max-width: none;
+  font-size: clamp(0.98rem, 1.2vw, 1.06rem);
+  line-height: 1.95;
+}
+
+/* Home: floor guide. Room 04 is left vacant on purpose; it is the way to the boundary essay. */
+
+.guide {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 24px 56px;
+  padding: 28px 0 clamp(24px, 4vw, 48px);
+  scroll-margin-top: 90px;
+}
+
+.guide h2 {
+  padding-top: 14px;
+  font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+}
+
+.rooms {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+  list-style: none;
+  font-family: "Hiragino Sans", "Yu Gothic", "YuGothic", sans-serif;
+}
+
+.rooms li {
+  border-top: 1px solid var(--line);
+}
+
+.rooms a {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 15rem) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 4px 20px;
+  min-height: 68px;
+  padding: 18px 12px;
+  transition: background-color 350ms ease;
+}
+
+.rooms a:hover {
+  background: var(--glow);
+}
+
+.rooms .room-vacant,
+.rooms .room-vacant:hover {
+  background: none;
+  cursor: default;
+}
+
+.room-no {
+  color: var(--sign);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+}
+
+.room-name {
+  display: block;
+  font-size: 1.06rem;
+  line-height: 1.5;
+}
+
+.room small {
+  display: block;
+  margin-top: 2px;
+  color: var(--sign);
+  font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+}
+
+.room-note {
+  color: var(--note);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
 /* Home: profile and activity */
 
 .profile-section {
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(280px, 0.8fr);
+  grid-template-columns: minmax(0, 40rem);
   gap: clamp(28px, 6vw, 78px);
   align-items: stretch;
   padding: clamp(72px, 10vw, 132px) 0 54px;
@@ -474,169 +634,6 @@ h1 span {
 
 .profile-more dd {
   margin: 0;
-}
-
-.threshold-panel {
-  isolation: isolate;
-  overflow: hidden;
-  position: relative;
-  min-height: 560px;
-  border-left: 1px solid var(--line);
-  background:
-    radial-gradient(circle at 62% 48%, rgba(251, 231, 231, 0.5), transparent 18%),
-    linear-gradient(90deg, rgba(167, 189, 203, 0.82) 0 8%, transparent 8%),
-    linear-gradient(rgba(35, 35, 34, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(35, 35, 34, 0.05) 1px, transparent 1px),
-    rgba(216, 213, 208, 0.55);
-  background-size: auto, auto, 120px 120px, 120px 120px, auto;
-}
-
-.threshold-panel::before {
-  position: absolute;
-  top: -0.14em;
-  right: -0.12em;
-  z-index: 0;
-  color: rgba(35, 35, 34, 0.052);
-  content: "間";
-  font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
-  font-size: clamp(13rem, 24vw, 22rem);
-  line-height: 0.8;
-  pointer-events: none;
-  writing-mode: vertical-rl;
-}
-
-.threshold-panel::after {
-  position: absolute;
-  top: 16%;
-  right: 13%;
-  z-index: 0;
-  width: 38%;
-  height: 54%;
-  border: 1px solid rgba(35, 35, 34, 0.12);
-  background:
-    linear-gradient(180deg, rgba(251, 231, 231, 0.28), rgba(211, 224, 217, 0.14)),
-    rgba(246, 244, 241, 0.2);
-  box-shadow:
-    -18px 22px 0 rgba(167, 189, 203, 0.14),
-    26px -16px 0 rgba(251, 231, 231, 0.12);
-  content: "";
-  transform: translateY(10px);
-}
-
-.threshold-panel span {
-  position: absolute;
-  z-index: 1;
-  width: 12px;
-  height: 12px;
-  background: rgba(35, 35, 34, 0.08);
-}
-
-.threshold-panel span:nth-child(1) {
-  top: 24%;
-  left: 33%;
-}
-
-.threshold-panel span:nth-child(2) {
-  top: 47%;
-  left: 58%;
-  width: 8px;
-  height: 8px;
-  background: rgba(35, 35, 34, 0.16);
-  transform: rotate(45deg);
-}
-
-.threshold-panel span:nth-child(3) {
-  top: 72%;
-  right: 18%;
-}
-
-.observation-trigger {
-  position: absolute;
-  top: 47%;
-  left: 58%;
-  z-index: 2;
-  width: 32px;
-  height: 32px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  cursor: help;
-  transform: translate(-12px, -12px);
-}
-
-.boundary-gate {
-  position: absolute;
-  top: 16%;
-  right: 13%;
-  z-index: 2;
-  width: 38%;
-  height: 54%;
-  border: 1px solid rgba(142, 49, 45, 0);
-  background:
-    linear-gradient(90deg, transparent 0 48%, rgba(142, 49, 45, 0.12) 48% 49%, transparent 49%),
-    linear-gradient(180deg, transparent 0 64%, rgba(35, 35, 34, 0.09) 64% 65%, transparent 65%);
-  box-shadow: inset 0 0 0 0 rgba(142, 49, 45, 0);
-  transform: translateY(10px);
-  transition:
-    border-color 180ms ease,
-    box-shadow 180ms ease,
-    background 180ms ease;
-}
-
-.boundary-gate::after {
-  position: absolute;
-  right: -1px;
-  bottom: -27px;
-  color: rgba(35, 35, 34, 0.32);
-  content: "case / 00";
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.68rem;
-  letter-spacing: 0.18em;
-  white-space: nowrap;
-}
-
-.boundary-gate:hover,
-.boundary-gate:focus-visible {
-  border-color: rgba(142, 49, 45, 0.42);
-  background:
-    linear-gradient(90deg, transparent 0 48%, rgba(142, 49, 45, 0.26) 48% 49%, transparent 49%),
-    linear-gradient(180deg, transparent 0 64%, rgba(35, 35, 34, 0.14) 64% 65%, transparent 65%),
-    rgba(251, 248, 245, 0.18);
-  box-shadow: inset 0 0 0 8px rgba(142, 49, 45, 0.035);
-  outline: none;
-}
-
-.observation-trigger::before {
-  position: absolute;
-  inset: 12px;
-  background: rgba(142, 49, 45, 0.5);
-  content: "";
-  transform: rotate(45deg);
-  transition:
-    background 160ms ease,
-    transform 160ms ease;
-}
-
-.observation-trigger:hover::before,
-.observation-trigger:focus-visible::before {
-  background: rgba(142, 49, 45, 0.82);
-  transform: rotate(45deg) scale(1.28);
-}
-
-.observation-trigger:focus-visible {
-  outline: 1px solid rgba(35, 35, 34, 0.42);
-  outline-offset: 4px;
-}
-
-.threshold-panel i {
-  position: absolute;
-  right: 18%;
-  bottom: 20%;
-  z-index: 1;
-  width: 42%;
-  height: 1px;
-  background: var(--line);
-  box-shadow: 0 -72px 0 rgba(35, 35, 34, 0.06);
 }
 
 .primary-links {
@@ -966,9 +963,8 @@ h1 span {
 /* Home: fictional observation mode */
 
 body.observation-mode {
-  background:
-    linear-gradient(90deg, rgba(215, 215, 211, 0.5) 0 10%, transparent 10% 87%, rgba(202, 202, 198, 0.52) 87%),
-    linear-gradient(180deg, #f0efec, #e4e2dd);
+  --paper: #ebe9e5;
+  background: var(--paper);
   color: #2c2c29;
 }
 
@@ -986,7 +982,6 @@ body.observation-mode .site-header {
   backdrop-filter: blur(10px) grayscale(0.5);
 }
 
-body.observation-mode .hero,
 body.observation-mode .link-card,
 body.observation-mode .primary-links a {
   background: rgba(240, 239, 236, 0.68);
@@ -996,11 +991,27 @@ body.observation-mode .hero-image {
   filter: grayscale(0.55) contrast(0.94) brightness(1.02);
 }
 
+/* Each scene has its own spot on the floor where the figure stands. */
+body.observation-mode .hero-image {
+  --figure-right: 46%;
+  --figure-bottom: 22%;
+}
+
+:root[data-scene="corridor"] body.observation-mode .hero-image {
+  --figure-right: 47%;
+  --figure-bottom: 36%;
+}
+
+:root[data-scene="atrium"] body.observation-mode .hero-image {
+  --figure-right: 47%;
+  --figure-bottom: 30%;
+}
+
 body.observation-mode .hero-image::before {
-  right: 17.2%;
-  bottom: 28%;
-  width: clamp(38px, 5.4vw, 68px);
-  height: clamp(132px, 19vw, 220px);
+  right: var(--figure-right);
+  bottom: var(--figure-bottom);
+  width: clamp(28px, 3.6vw, 48px);
+  height: clamp(96px, 12.5vw, 156px);
   border-radius: 48% 48% 18% 18% / 20% 20% 80% 80%;
   background:
     radial-gradient(ellipse at 50% 9%, rgba(24, 24, 22, 0.58) 0 17%, transparent 18%),
@@ -1012,10 +1023,10 @@ body.observation-mode .hero-image::before {
 }
 
 body.observation-mode .hero-image::after {
-  right: 15.8%;
-  bottom: 26.5%;
-  width: clamp(76px, 9vw, 118px);
-  height: clamp(92px, 12vw, 150px);
+  right: calc(var(--figure-right) - 1.6%);
+  bottom: calc(var(--figure-bottom) - 1.5%);
+  width: clamp(56px, 6.4vw, 84px);
+  height: clamp(64px, 8.4vw, 106px);
   background: radial-gradient(ellipse at 50% 82%, rgba(24, 24, 22, 0.22), transparent 66%);
   filter: blur(6px);
   opacity: 0.72;
@@ -1040,39 +1051,6 @@ body.observation-mode .observation-note {
 
 body.observation-mode .profile-card h2 {
   color: #262623;
-}
-
-body.observation-mode .threshold-panel {
-  background:
-    radial-gradient(circle at 62% 48%, rgba(233, 230, 222, 0.72), transparent 18%),
-    linear-gradient(90deg, rgba(145, 157, 161, 0.56) 0 8%, transparent 8%),
-    linear-gradient(rgba(35, 35, 34, 0.075) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(35, 35, 34, 0.065) 1px, transparent 1px),
-    rgba(212, 211, 206, 0.72);
-  background-size: auto, auto, 120px 120px, 120px 120px, auto;
-}
-
-body.observation-mode .threshold-panel::before {
-  color: rgba(35, 35, 34, 0.105);
-}
-
-body.observation-mode .threshold-panel::after {
-  border-color: rgba(35, 35, 34, 0.18);
-  background:
-    linear-gradient(180deg, rgba(242, 240, 234, 0.48), rgba(218, 218, 211, 0.28)),
-    rgba(240, 239, 236, 0.24);
-}
-
-body.observation-mode .observation-trigger::before {
-  background: rgba(142, 49, 45, 0.9);
-}
-
-body.observation-mode .boundary-gate {
-  border-color: rgba(142, 49, 45, 0.28);
-  background:
-    linear-gradient(90deg, transparent 0 48%, rgba(142, 49, 45, 0.24) 48% 49%, transparent 49%),
-    linear-gradient(180deg, transparent 0 64%, rgba(35, 35, 34, 0.16) 64% 65%, transparent 65%),
-    rgba(240, 239, 236, 0.18);
 }
 
 body.observation-mode .fictional-mode-label,
@@ -1604,7 +1582,6 @@ body.observation-mode .section-link {
     gap: 10px 24px;
   }
 
-  .hero,
   .profile-section,
   .split-sections,
   .music-section {
@@ -1615,20 +1592,13 @@ body.observation-mode .section-link {
     gap: 30px;
   }
 
-  .hero {
-    min-height: auto;
+  .hero-copy,
+  .guide {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .hero-image {
-    min-height: 430px;
-  }
-
-  .hero-copy {
-    padding: 34px 0 50px;
-  }
-
-  .threshold-panel {
-    min-height: 300px;
+  .guide h2 {
+    padding-top: 0;
   }
 
   .boundary-header,
@@ -1750,8 +1720,46 @@ body.observation-mode .section-link {
     min-height: 36px;
   }
 
+  html body.home .site-header {
+    min-height: 60px;
+    padding-inline: 16px;
+  }
+
+  .hero {
+    min-height: 0;
+    padding-top: min(78vw, 360px);
+  }
+
   .hero-image {
-    min-height: 310px;
+    --fade-a: 58%;
+    --fade-b: 72%;
+    --fade-c: 86%;
+    --fade-d: 100%;
+    bottom: auto;
+    height: min(104vw, 480px);
+  }
+
+  .hero-copy {
+    width: min(100% - 32px, var(--max));
+  }
+
+  .hero h1 {
+    font-size: clamp(2.1rem, 10vw, 2.75rem);
+  }
+
+  .hero h1 > span {
+    display: block;
+  }
+
+  .rooms a {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 2px 12px;
+    padding: 16px 4px;
+  }
+
+  .room-note {
+    grid-column: 2;
+    font-size: 0.8125rem;
   }
 
   h1 {
@@ -1942,6 +1950,9 @@ body.observation-mode .section-link {
   --shadow: rgba(0, 8, 14, 0.3);
   --scene-wash: rgba(50, 83, 95, 0.31);
   --scene-edge: rgba(64, 75, 83, 0.36);
+  --sign: #a9c4cc;
+  --glow: rgba(103, 78, 87, 0.42);
+  --note: var(--muted);
 }
 
 :root[data-theme="dark"][data-scene="corridor"] {
@@ -1990,10 +2001,8 @@ body.observation-mode .section-link {
   transform: rotate(0) scale(1);
 }
 
-:root[data-theme="dark"] .hero-image {
-  background:
-    linear-gradient(90deg, rgba(12, 26, 33, 0.25), rgba(12, 26, 33, 0.48)),
-    var(--scene-image) center / cover;
+:root[data-theme="dark"] {
+  --scene-tint: linear-gradient(rgba(12, 22, 29, 0.42), rgba(12, 22, 29, 0.42));
 }
 
 :root[data-theme="dark"] .handle,
@@ -2006,53 +2015,6 @@ body.observation-mode .section-link {
 :root[data-theme="dark"] .primary-links span,
 :root[data-theme="dark"] .profile-more summary::after {
   color: #a9cbd3;
-}
-
-:root[data-theme="dark"] .threshold-panel {
-  background:
-    radial-gradient(circle at 62% 48%, rgba(151, 115, 123, 0.24), transparent 18%),
-    linear-gradient(90deg, rgba(103, 145, 161, 0.35) 0 8%, transparent 8%),
-    linear-gradient(rgba(210, 229, 230, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(210, 229, 230, 0.055) 1px, transparent 1px),
-    #28343d;
-}
-
-:root[data-theme="dark"] .threshold-panel::before {
-  color: rgba(210, 229, 230, 0.07);
-}
-
-:root[data-theme="dark"] .threshold-panel::after {
-  border-color: rgba(210, 229, 230, 0.2);
-  background: linear-gradient(180deg, rgba(119, 112, 125, 0.17), rgba(72, 111, 115, 0.12));
-  box-shadow: -18px 22px 0 rgba(100, 155, 170, 0.1), 26px -16px 0 rgba(164, 124, 130, 0.09);
-}
-
-:root[data-theme="dark"] .threshold-panel span {
-  background: rgba(210, 229, 230, 0.13);
-}
-
-:root[data-theme="dark"] .threshold-panel span:nth-child(2) {
-  background: rgba(210, 229, 230, 0.23);
-}
-
-:root[data-theme="dark"] .boundary-gate::after {
-  color: var(--muted);
-}
-
-:root[data-theme="dark"] .boundary-gate {
-  background:
-    linear-gradient(90deg, transparent 0 48%, rgba(179, 112, 108, 0.26) 48% 49%, transparent 49%),
-    linear-gradient(180deg, transparent 0 64%, rgba(215, 229, 230, 0.14) 64% 65%, transparent 65%);
-}
-
-:root[data-theme="dark"] .boundary-gate:hover,
-:root[data-theme="dark"] .boundary-gate:focus-visible {
-  border-color: rgba(208, 145, 135, 0.66);
-  background-color: rgba(232, 240, 237, 0.06);
-}
-
-:root[data-theme="dark"] .observation-trigger::before {
-  background: rgba(208, 145, 135, 0.76);
 }
 
 :root[data-theme="dark"] .primary-links a,
@@ -2075,13 +2037,11 @@ body.observation-mode .section-link {
 }
 
 :root[data-theme="dark"] body.observation-mode {
-  background:
-    linear-gradient(90deg, rgba(62, 68, 72, 0.34) 0 10%, transparent 10% 87%, rgba(62, 68, 72, 0.34) 87%),
-    linear-gradient(180deg, #20272b, #151b20);
+  --paper: #1b2125;
+  background: var(--paper);
   color: var(--ink);
 }
 
-:root[data-theme="dark"] body.observation-mode .hero,
 :root[data-theme="dark"] body.observation-mode .link-card,
 :root[data-theme="dark"] body.observation-mode .primary-links a {
   background: rgba(39, 46, 50, 0.8);
@@ -2098,29 +2058,6 @@ body.observation-mode .section-link {
 
 :root[data-theme="dark"] body.observation-mode .profile-card h2 {
   color: var(--ink);
-}
-
-:root[data-theme="dark"] body.observation-mode .threshold-panel {
-  background:
-    radial-gradient(circle at 62% 48%, rgba(141, 126, 112, 0.23), transparent 18%),
-    linear-gradient(90deg, rgba(110, 132, 139, 0.3) 0 8%, transparent 8%),
-    linear-gradient(rgba(210, 229, 230, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(210, 229, 230, 0.055) 1px, transparent 1px),
-    #2c3437;
-}
-
-:root[data-theme="dark"] body.observation-mode .threshold-panel::before {
-  color: rgba(210, 229, 230, 0.11);
-}
-
-:root[data-theme="dark"] body.observation-mode .threshold-panel::after {
-  border-color: var(--line-strong);
-  background: linear-gradient(180deg, rgba(176, 169, 155, 0.12), rgba(104, 122, 124, 0.13));
-}
-
-:root[data-theme="dark"] body.observation-mode .boundary-gate {
-  border-color: rgba(208, 145, 135, 0.48);
-  background-color: rgba(232, 240, 237, 0.035);
 }
 
 :root[data-theme="dark"] .boundary-page {
