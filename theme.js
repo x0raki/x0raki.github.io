@@ -15,7 +15,7 @@
   function applyTheme(theme) {
     const isDark = theme === "dark";
     root.dataset.theme = isDark ? "dark" : "light";
-    document.querySelector('meta[name="theme-color"]')?.setAttribute(
+    document.querySelector('meta[name="theme-color"]:not([data-fixed])')?.setAttribute(
       "content",
       isDark ? "#161e25" : "#f6f4f1"
     );

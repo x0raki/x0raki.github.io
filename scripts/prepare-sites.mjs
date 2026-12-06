@@ -8,7 +8,7 @@ const directory = path.join(checkout, "dist");
 const manifestPath = path.join(checkout, ".openai", "hosting.json");
 const pages = ["index.html", "toybox.html", "boundary.html", "conditions.html"];
 const assets = [
-  "style.css", "scene.js", "script.js", "theme.js",
+  "style.css", "scene.js", "script.js", "theme.js", "boundary.js",
   "assets/favicon.svg", "assets/threshold-room.png",
   "assets/threshold-corridor.jpg", "assets/threshold-atrium.jpg",
 ];

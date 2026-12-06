@@ -991,40 +991,131 @@ body.observation-mode .section-link {
   text-decoration-style: dotted;
 }
 
-/* Boundary essay */
+/* Boundary essay: room 04 after hours.
+   The hidden pages keep their own night palette whatever the site theme is.
+   One red line is the only accent; it closes as the text is read (boundary.js). */
 
 .boundary-page {
-  --boundary-red: #8e312d;
-  --boundary-blue: #536f7a;
+  --night: #0d1318;
+  --night-ink: #cdd5d4;
+  --night-strong: #eef0eb;
+  --night-muted: #7f9196;
+  --night-line: rgba(205, 213, 212, 0.13);
+  --boundary-red: #c0473c;
+  --boundary-blue: #8fb0ba;
+  --boundary-haze: rgba(226, 160, 160, 0.085);
   min-height: 100vh;
   background:
-    radial-gradient(ellipse at 64% 18%, rgba(142, 49, 45, 0.11), transparent 24%),
-    linear-gradient(90deg, rgba(211, 224, 217, 0.36) 0 11%, transparent 11% 83%, rgba(167, 189, 203, 0.2) 83%),
-    linear-gradient(180deg, #fbf8f5, #eeece7);
+    radial-gradient(ellipse 70% 46% at 50% -8%, rgba(169, 196, 204, 0.11), transparent 70%),
+    radial-gradient(ellipse 120% 80% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.42)),
+    linear-gradient(180deg, #111a20, var(--night) 60%);
+  background-attachment: fixed;
+  color: var(--night-ink);
+  color-scheme: dark;
 }
 
+.boundary-page ::selection {
+  background: rgba(192, 71, 60, 0.42);
+  color: var(--night-strong);
+}
+
+/* Film grain instead of the daytime grid. */
 .boundary-page::before {
-  background-image:
-    linear-gradient(rgba(35, 35, 34, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(35, 35, 34, 0.04) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: linear-gradient(90deg, #000 0 12%, transparent 12% 82%, #000 82%);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .8 0 0 0 0 .85 0 0 0 0 .85 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mask-image: none;
+  opacity: 0.11;
 }
 
+/* Lights out: the daytime paper lingers for a moment, stutters once and goes. */
 .boundary-page::after {
   position: fixed;
-  inset: 7vh 8vw auto auto;
-  z-index: -1;
-  width: min(42vw, 560px);
-  aspect-ratio: 1 / 1.14;
-  border: 1px solid rgba(142, 49, 45, 0.18);
-  border-radius: 48% 52% 44% 56% / 58% 43% 57% 42%;
+  inset: 0;
+  z-index: 60;
+  background: var(--paper);
   content: "";
   pointer-events: none;
-  transform: rotate(-12deg);
+  animation: boundary-lights-out 1500ms 120ms cubic-bezier(0.55, 0, 0.2, 1) forwards;
+}
+
+@keyframes boundary-lights-out {
+  0% { opacity: 1; }
+  16% { opacity: 0.38; }
+  22% { opacity: 0.86; }
+  30% { opacity: 0.7; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+.membrane {
+  position: fixed;
+  top: 50%;
+  left: 52%;
+  z-index: -1;
+  width: min(86vh, 64vw, 900px);
+  aspect-ratio: 1;
+  overflow: visible;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.membrane path {
+  fill: transparent;
+  stroke: var(--boundary-red);
+  stroke-linecap: round;
+  stroke-width: 1.7;
+  opacity: 0.78;
+  transition: fill 2400ms ease, opacity 1200ms ease;
+}
+
+.membrane .membrane-head {
+  fill: var(--boundary-red);
+  filter: drop-shadow(0 0 6px rgba(192, 71, 60, 0.9));
+  transition: opacity 400ms ease;
+}
+
+.membrane.is-closed path {
+  fill: var(--boundary-haze);
+  opacity: 0.95;
+}
+
+.membrane.is-closed .membrane-head {
+  opacity: 0;
+}
+
+.membrane.is-closed g {
+  transform-origin: 50% 50%;
+  transform-box: fill-box;
+  animation: membrane-breath 7.5s ease-in-out infinite;
+}
+
+@keyframes membrane-breath {
+  50% { transform: scale(1.014) rotate(-0.4deg); }
+}
+
+/* Conditions: many small interiors instead of one boundary. */
+.conditions-page .membrane {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  transform: none;
+}
+
+.conditions-page .membrane path {
+  stroke: var(--boundary-blue);
+  stroke-width: 1.2;
+  opacity: 0.42;
+}
+
+.conditions-page .membrane path.is-closed {
+  fill: rgba(226, 160, 160, 0.12);
+  stroke: rgba(240, 204, 198, 0.9);
+  opacity: 0.6;
 }
 
 .boundary-header {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1032,7 +1123,7 @@ body.observation-mode .section-link {
   width: min(100% - 48px, 1360px);
   min-height: 74px;
   margin: 0 auto;
-  border-bottom: 1px solid rgba(35, 35, 34, 0.14);
+  border-bottom: 1px solid var(--night-line);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.78rem;
   letter-spacing: 0.16em;
@@ -1040,13 +1131,18 @@ body.observation-mode .section-link {
 }
 
 .boundary-home {
+  color: var(--night-strong);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 5px;
 }
 
 .boundary-header p {
-  color: rgba(35, 35, 34, 0.54);
+  color: var(--night-muted);
+}
+
+.boundary-header p span {
+  color: var(--boundary-red);
 }
 
 .boundary-main {
@@ -1059,43 +1155,20 @@ body.observation-mode .section-link {
   padding: clamp(44px, 7vw, 86px) 0 clamp(64px, 9vw, 112px);
 }
 
-.boundary-main::before,
-.boundary-main::after {
-  position: absolute;
-  content: "";
-  pointer-events: none;
-}
-
-.boundary-main::before {
-  top: 128px;
-  left: 13%;
-  width: 1px;
-  height: min(78vh, 720px);
-  background: linear-gradient(180deg, transparent, rgba(142, 49, 45, 0.38), transparent);
-}
-
-.boundary-main::after {
-  top: 26px;
-  right: 3%;
-  width: min(30vw, 380px);
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(83, 111, 122, 0.44), transparent);
-}
-
 .boundary-rail {
   position: sticky;
   top: 24px;
   align-self: start;
   display: grid;
   gap: 34px;
-  min-height: calc(100vh - 124px);
-  border-left: 1px solid rgba(35, 35, 34, 0.16);
+  min-height: calc(100vh - 180px);
+  border-left: 1px solid var(--night-line);
   padding-left: 18px;
 }
 
 .boundary-rail > p {
-  color: rgba(35, 35, 34, 0.72);
-  font-size: clamp(2rem, 4vw, 4.4rem);
+  color: rgba(205, 213, 212, 0.34);
+  font-size: clamp(1.8rem, min(4vw, 5.2vh), 4.4rem);
   font-weight: 500;
   line-height: 1;
   writing-mode: vertical-rl;
@@ -1113,7 +1186,7 @@ body.observation-mode .section-link {
 }
 
 .boundary-rail div {
-  border-top: 1px solid rgba(35, 35, 34, 0.14);
+  border-top: 1px solid var(--night-line);
   padding-top: 10px;
 }
 
@@ -1123,29 +1196,25 @@ body.observation-mode .section-link {
 
 .boundary-rail dd {
   margin: 4px 0 0;
-  color: rgba(35, 35, 34, 0.48);
+  color: var(--night-muted);
+}
+
+.boundary-rail .boundary-readout {
+  margin-top: 8px;
+  color: var(--night-strong);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  text-transform: none;
+}
+
+.boundary-readout.is-met {
+  color: var(--boundary-red);
 }
 
 .boundary-article {
   position: relative;
   max-width: 980px;
-  border-left: 1px solid rgba(35, 35, 34, 0.14);
   padding-left: clamp(24px, 5vw, 76px);
-}
-
-.boundary-article::before {
-  position: absolute;
-  top: 14px;
-  left: clamp(12px, 3vw, 38px);
-  width: clamp(120px, 17vw, 240px);
-  height: clamp(210px, 30vw, 380px);
-  border: 1px solid rgba(142, 49, 45, 0.2);
-  background:
-    linear-gradient(180deg, rgba(251, 231, 231, 0.18), transparent),
-    rgba(251, 248, 245, 0.22);
-  content: "";
-  pointer-events: none;
-  transform: translateX(-50%) skewY(-2deg);
 }
 
 .boundary-title-block {
@@ -1154,7 +1223,6 @@ body.observation-mode .section-link {
   gap: 20px;
   min-height: min(680px, calc(100vh - 118px));
   align-content: center;
-  border-bottom: 1px solid rgba(35, 35, 34, 0.18);
   padding: 28px 0 clamp(44px, 8vw, 86px);
 }
 
@@ -1169,17 +1237,18 @@ body.observation-mode .section-link {
 
 .boundary-title-block h1 {
   max-width: 820px;
-  color: #24231f;
+  color: var(--night-strong);
   font-size: clamp(3.1rem, 8vw, 7.8rem);
   line-height: 1.02;
+  text-shadow: 0 0 42px rgba(13, 19, 24, 0.9);
   text-wrap: balance;
 }
 
 .boundary-pull {
   max-width: 690px;
-  border-top: 1px solid rgba(142, 49, 45, 0.36);
+  border-top: 1px solid rgba(192, 71, 60, 0.5);
   padding-top: 18px;
-  color: rgba(35, 35, 34, 0.72);
+  color: rgba(205, 213, 212, 0.74);
   font-family: var(--font-body);
   font-size: clamp(1rem, 1.7vw, 1.28rem);
   line-height: 1.95;
@@ -1192,22 +1261,13 @@ body.observation-mode .section-link {
   counter-reset: boundary-paragraph;
 }
 
-.boundary-text::before {
-  position: absolute;
-  top: clamp(42px, 7vw, 76px);
-  bottom: 0;
-  left: -26px;
-  width: 1px;
-  background: linear-gradient(180deg, rgba(142, 49, 45, 0.32), rgba(83, 111, 122, 0.18), transparent);
-  content: "";
-}
-
 .boundary-text p {
   position: relative;
   max-width: 39em;
   font-family: var(--font-body);
   font-size: clamp(1rem, 1.28vw, 1.08rem);
   line-height: 2.28;
+  text-shadow: 0 0 18px var(--night);
   counter-increment: boundary-paragraph;
 }
 
@@ -1219,35 +1279,32 @@ body.observation-mode .section-link {
   position: absolute;
   top: 0.62em;
   left: -4.7em;
-  color: rgba(83, 111, 122, 0.5);
+  color: rgba(143, 176, 186, 0.46);
   content: counter(boundary-paragraph, decimal-leading-zero);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.62rem;
   letter-spacing: 0.1em;
 }
 
-.boundary-text--original p:nth-child(4),
-.boundary-text--original p:nth-child(15),
-.boundary-text--original p:nth-child(19),
 .boundary-text .boundary-emphasis {
   margin: 2.1em 0;
-  border-top: 1px solid rgba(142, 49, 45, 0.28);
-  border-bottom: 1px solid rgba(142, 49, 45, 0.2);
+  border-top: 1px solid rgba(192, 71, 60, 0.46);
+  border-bottom: 1px solid rgba(192, 71, 60, 0.22);
   padding: 1.2em 0;
-  color: #25231f;
+  color: var(--night-strong);
   font-family: var(--font-display);
   font-size: clamp(1.35rem, 2.2vw, 1.85rem);
   line-height: 1.78;
 }
 
 .boundary-text p:last-child {
-  color: #25231f;
+  color: var(--night-strong);
 }
 
 .boundary-footer {
   max-width: 760px;
   margin-top: clamp(42px, 7vw, 76px);
-  border-top: 1px solid rgba(35, 35, 34, 0.18);
+  border-top: 1px solid var(--night-line);
   padding-top: 24px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.82rem;
@@ -1255,10 +1312,16 @@ body.observation-mode .section-link {
 }
 
 .boundary-footer a {
-  color: rgba(35, 35, 34, 0.74);
+  color: rgba(205, 213, 212, 0.74);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 6px;
+}
+
+.boundary-footer a:hover,
+.boundary-footer a:focus-visible {
+  color: var(--night-strong);
+  text-decoration-color: var(--boundary-red);
 }
 
 .boundary-footer nav {
@@ -1267,20 +1330,19 @@ body.observation-mode .section-link {
   gap: 12px;
 }
 
-.conditions-page {
-  --boundary-blue: #48636e;
-}
-
 .conditions-meta {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 1.5em;
 }
 
-.conditions-page .boundary-header p,
-.conditions-page .boundary-rail dd,
-.conditions-page .boundary-text p::before {
-  color: var(--boundary-blue);
+.boundary-page .skip-link {
+  background: var(--night-strong);
+  color: var(--night);
+}
+
+.boundary-page *:focus-visible {
+  outline-color: var(--boundary-blue) !important;
 }
 
 /* Toybox */
@@ -1549,6 +1611,7 @@ body.observation-mode .section-link {
   .boundary-main {
     grid-template-columns: 1fr;
     gap: 28px;
+    padding-bottom: calc(clamp(64px, 9vw, 112px) + 56px);
   }
 
   .boundary-rail {
@@ -1556,8 +1619,7 @@ body.observation-mode .section-link {
     top: auto;
     min-height: auto;
     border-left: 0;
-    border-bottom: 1px solid rgba(35, 35, 34, 0.16);
-    padding: 0 0 18px;
+    padding: 0;
   }
 
   .boundary-rail > p {
@@ -1570,18 +1632,43 @@ body.observation-mode .section-link {
     writing-mode: horizontal-tb;
   }
 
+  /* The readouts become an instrument strip along the bottom edge. */
   .boundary-rail dl {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 20;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+    border-top: 1px solid var(--night-line);
+    padding: 10px max(18px, env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));
+    background: rgba(13, 19, 24, 0.86);
+    backdrop-filter: blur(8px);
+    font-size: 0.66rem;
+  }
+
+  .boundary-rail div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 0.8em;
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .boundary-rail dt {
+    flex-basis: 100%;
+  }
+
+  .boundary-rail dd,
+  .boundary-rail .boundary-readout {
+    margin: 0;
   }
 
   .boundary-article {
-    border-left: 0;
     padding-left: 0;
-  }
-
-  .boundary-article::before {
-    left: 54%;
-    opacity: 0.65;
   }
 
   .boundary-title-block {
@@ -1589,16 +1676,21 @@ body.observation-mode .section-link {
     padding-top: 44px;
   }
 
-  .conditions-page .boundary-text {
+  .boundary-text {
     padding-left: 28px;
   }
 
-  .conditions-page .boundary-text::before {
-    left: 0;
+  .boundary-text p::before {
+    left: -3.6em;
   }
 
-  .conditions-page .boundary-text p::before {
-    left: -3.6em;
+  .membrane {
+    left: 50%;
+    width: min(96vw, 78vh);
+  }
+
+  .membrane path {
+    stroke-width: 2.8;
   }
 
   .toybox-hero,
@@ -1753,17 +1845,10 @@ body.observation-mode .section-link {
   }
 
   .boundary-header {
-    position: relative;
     align-items: flex-start;
     flex-direction: column;
     gap: 8px;
     padding: 18px 0;
-  }
-
-  .boundary-header .theme-switch {
-    position: absolute;
-    top: 7px;
-    right: 0;
   }
 
   .boundary-main {
@@ -1776,13 +1861,9 @@ body.observation-mode .section-link {
     line-height: 1.65;
   }
 
-  .boundary-rail {
-    gap: 18px;
-  }
-
   .boundary-rail dl {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
+    gap: 8px;
+    letter-spacing: 0.08em;
   }
 
   .boundary-title-block h1 {
@@ -1791,18 +1872,6 @@ body.observation-mode .section-link {
 
   .conditions-page .boundary-title-block h1 {
     font-size: clamp(2.2rem, 11vw, 4.5rem);
-  }
-
-  .boundary-text {
-    padding-left: 28px;
-  }
-
-  .boundary-text::before {
-    left: 0;
-  }
-
-  .boundary-text p::before {
-    left: -3.6em;
   }
 }
 
@@ -1820,6 +1889,10 @@ body.observation-mode .section-link {
     scroll-behavior: auto !important;
     transition: none !important;
     animation: none !important;
+  }
+
+  .boundary-page::after {
+    content: none;
   }
 }
 
@@ -1923,60 +1996,6 @@ body.observation-mode .section-link {
 
 :root[data-theme="dark"] body.observation-mode .profile-card h2 {
   color: var(--ink);
-}
-
-:root[data-theme="dark"] .boundary-page {
-  --boundary-red: #cf938d;
-  --boundary-blue: #a7c6cf;
-  background:
-    radial-gradient(ellipse at 64% 18%, rgba(169, 96, 92, 0.13), transparent 24%),
-    linear-gradient(90deg, rgba(65, 91, 90, 0.28) 0 11%, transparent 11% 83%, rgba(62, 88, 102, 0.23) 83%),
-    linear-gradient(180deg, #1d2932, #151d25);
-}
-
-:root[data-theme="dark"] .boundary-page::before {
-  background-image:
-    linear-gradient(rgba(210, 229, 230, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(210, 229, 230, 0.05) 1px, transparent 1px);
-}
-
-:root[data-theme="dark"] .boundary-page::after,
-:root[data-theme="dark"] .boundary-article::before {
-  border-color: rgba(207, 147, 141, 0.28);
-}
-
-:root[data-theme="dark"] .boundary-header,
-:root[data-theme="dark"] .boundary-rail,
-:root[data-theme="dark"] .boundary-article,
-:root[data-theme="dark"] .boundary-title-block,
-:root[data-theme="dark"] .boundary-footer,
-:root[data-theme="dark"] .boundary-rail div {
-  border-color: var(--line);
-}
-
-:root[data-theme="dark"] .boundary-header p,
-:root[data-theme="dark"] .boundary-rail > p,
-:root[data-theme="dark"] .boundary-rail dd,
-:root[data-theme="dark"] .boundary-pull,
-:root[data-theme="dark"] .boundary-footer a {
-  color: var(--muted);
-}
-
-:root[data-theme="dark"] .boundary-title-block h1,
-:root[data-theme="dark"] .boundary-text--original p:nth-child(4),
-:root[data-theme="dark"] .boundary-text--original p:nth-child(15),
-:root[data-theme="dark"] .boundary-text--original p:nth-child(19),
-:root[data-theme="dark"] .boundary-text .boundary-emphasis,
-:root[data-theme="dark"] .boundary-text p:last-child {
-  color: var(--ink);
-}
-
-:root[data-theme="dark"] .boundary-text p::before {
-  color: #adc4ca;
-}
-
-:root[data-theme="dark"] .boundary-article::before {
-  background: linear-gradient(180deg, rgba(121, 84, 96, 0.16), transparent), rgba(214, 227, 227, 0.025);
 }
 
 :root[data-theme="dark"] .toybox-page {

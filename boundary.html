@@ -9,29 +9,28 @@
       content="境界、持続、履歴、自己維持、外界との相互作用から意識を考える隠しページ。"
     />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#f6f4f1" />
+    <meta name="theme-color" content="#0d1318" data-fixed />
     <link rel="canonical" href="https://x0raki.github.io/boundary.html" />
     <link rel="icon" href="assets/favicon.svg?v=3" type="image/svg+xml" />
-    <script src="theme.js?v=3"></script>
+    <script src="theme.js?v=4"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500&display=swap" />
-    <link rel="stylesheet" href="style.css?v=20261206-2" />
+    <link rel="stylesheet" href="style.css?v=20261206-3" />
   </head>
   <body class="boundary-page">
     <a class="skip-link" href="#boundary-title">本文へ移動</a>
     <header class="boundary-header" aria-label="隠しページ上部">
       <a class="boundary-home" href="index.html" aria-label="公開プロフィールへ戻る">x0raki</a>
-      <p>boundary / continuity / history</p>
-      <button class="theme-switch" type="button" aria-label="ダークモード" aria-pressed="false">
-        <span class="theme-switch__track" aria-hidden="true">
-          <span class="theme-switch__thumb">
-            <svg class="theme-switch__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
-            <svg class="theme-switch__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 15.7A8.5 8.5 0 0 1 8.3 3.8 8.5 8.5 0 1 0 20.2 15.7Z"/></svg>
-          </span>
-        </span>
-      </button>
+      <p><span>04</span> / boundary / continuity / history</p>
     </header>
+
+    <svg class="membrane" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false">
+      <g>
+        <path d="M512 96C690 70 868 176 892 352C912 498 846 548 858 668C872 806 724 906 560 902C400 898 368 842 252 812C120 778 84 624 112 486C136 366 96 262 180 186C270 104 380 114 512 96Z" />
+        <circle class="membrane-head" cx="512" cy="96" r="4.5" />
+      </g>
+    </svg>
 
     <main class="boundary-main">
       <aside class="boundary-rail" aria-label="観測語">
@@ -40,14 +39,17 @@
           <div>
             <dt>case</dt>
             <dd>境界</dd>
+            <dd class="boundary-readout" data-readout="case" aria-hidden="true">open</dd>
           </div>
           <div>
             <dt>duration</dt>
             <dd>持続</dd>
+            <dd class="boundary-readout" data-readout="duration" aria-hidden="true">00:00</dd>
           </div>
           <div>
             <dt>trace</dt>
             <dd>履歴</dd>
+            <dd class="boundary-readout" data-readout="trace" aria-hidden="true">0%</dd>
           </div>
         </dl>
       </aside>
@@ -68,7 +70,7 @@
 
           <p>生物の場合、同一性の維持とはつまり、皮膚に包まれた肉というケースの中に収まっていることだ。中身が多少漏れたり足されたりしても、そのケースが続いている限り同じ個体とみなせる。だとすれば、AIや異星生命体についても、人間でいう皮膜に相当するケースの概念があれば、同一性の議論は成立しうる。</p>
 
-          <p>その「ケース」を一般化した概念が、境界だ。</p>
+          <p class="boundary-emphasis">その「ケース」を一般化した概念が、境界だ。</p>
 
           <p>ただし、「境界があれば意識が生まれる」とまでは言いたくない。これは仮説であって、複雑な系のどの要素が、どの組み合わせや条件によって意識のようなものを成立させるのかは、かなり検証が難しい。ただ、意識を考えるときに、境界、持続、自己維持、履歴、外界との相互作用を無視すると、大事なものを取り逃がす気がする。</p>
 
@@ -90,7 +92,7 @@
 
           <p>そうすると、「なぜ私は私なのか」という問いも少し反転する。</p>
 
-          <p>普通この問いには、「私」という主体が先に存在していて、なぜこの身体に入ったのか、という前提がある。でも僕の感覚では、その前提自体がかなり怪しい。</p>
+          <p class="boundary-emphasis">普通この問いには、「私」という主体が先に存在していて、なぜこの身体に入ったのか、という前提がある。でも僕の感覚では、その前提自体がかなり怪しい。</p>
 
           <p>僕がこの身体に入ったのではない。この身体、この脳、この境界、この履歴、この時間の積み重なりがあるから、「僕」という現象が発生している。</p>
 
@@ -98,7 +100,7 @@
 
           <p>この立場では、「私」は原因ではなく結果だ。</p>
 
-          <p>僕が身体を所有しているのではなく、身体と境界と履歴が僕を生成している。僕という主体が世界を見るのではなく、世界の中にある特定の構造が、自分を内側として持つことで、「僕から見た世界」が発生している。</p>
+          <p class="boundary-emphasis">僕が身体を所有しているのではなく、身体と境界と履歴が僕を生成している。僕という主体が世界を見るのではなく、世界の中にある特定の構造が、自分を内側として持つことで、「僕から見た世界」が発生している。</p>
 
           <p>死についても、この考え方だとかなり自然に整理できる。死とは、魂がどこかへ抜けることではなく、僕を発生させていた境界、持続、統合、履歴の渦がほどけること。その構造が維持できなくなれば、その構造に固有だった意識も消える。怖さは残る。そこは普通に残る。ただ、理屈としてはかなり一貫している。</p>
 
@@ -119,5 +121,6 @@
         </footer>
       </article>
     </main>
+    <script src="boundary.js?v=1" defer></script>
   </body>
 </html>
