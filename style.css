@@ -643,10 +643,19 @@ html body.home .site-header {
   color: var(--muted);
 }
 
-.record-list a:hover,
-.record-list a:focus-visible {
-  background: rgba(211, 224, 217, 0.5);
-  outline: none;
+/* Pink appears only here: a faint light falling on the row under the pointer. */
+.record-list a::before {
+  position: absolute;
+  inset: 0 -12px;
+  z-index: -1;
+  background: var(--glow);
+  content: "";
+  opacity: 0;
+  transition: opacity 350ms ease;
+}
+
+.record-list a:hover::before {
+  opacity: 1;
 }
 
 .split-sections {
@@ -686,6 +695,7 @@ html body.home .site-header {
 
 .record-list a {
   position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: 88px 1fr 32px;
   gap: 16px;
@@ -1379,7 +1389,7 @@ body.observation-mode .section-link {
 
 .toybox-index a:hover,
 .toybox-index a:focus-visible {
-  background: rgba(239, 227, 181, 0.34);
+  background: var(--glow);
   color: #536f7a;
   outline: none;
 }
@@ -1912,11 +1922,6 @@ body.observation-mode .section-link {
   color: #a9cbd3;
 }
 
-:root[data-theme="dark"] .record-list a:hover,
-:root[data-theme="dark"] .record-list a:focus-visible {
-  background: rgba(92, 137, 145, 0.24);
-}
-
 :root[data-theme="dark"] .observation-disclaimer,
 :root[data-theme="dark"] .observation-exit {
   color: var(--ink);
@@ -2024,7 +2029,7 @@ body.observation-mode .section-link {
 
 :root[data-theme="dark"] .toybox-index a:hover,
 :root[data-theme="dark"] .toybox-index a:focus-visible {
-  background: rgba(157, 142, 96, 0.22);
+  background: var(--glow);
   color: var(--ink);
 }
 
