@@ -1525,6 +1525,18 @@ body.observation-mode .section-link {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .link-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .link-list a:nth-child(2) {
+    border-top-color: var(--line);
+  }
+
+  .link-list a:nth-last-child(2) {
+    border-bottom: 0;
+  }
+
   .guide h2 {
     padding-top: 0;
   }
@@ -1726,18 +1738,6 @@ body.observation-mode .section-link {
   .likes-list div {
     grid-template-columns: 1fr;
     gap: 6px;
-  }
-
-  .link-list {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .link-list a:nth-child(2) {
-    border-top-color: var(--line);
-  }
-
-  .link-list a:nth-last-child(2) {
-    border-bottom: 0;
   }
 
   .observation-exit {
