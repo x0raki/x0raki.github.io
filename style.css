@@ -17,6 +17,8 @@
   --sign: #4f6b78;
   --glow: rgba(250, 229, 223, 0.72);
   --note: #5f6462;
+  --font-display: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
+  --font-body: "Hiragino Sans", "Yu Gothic", "YuGothic", "Noto Sans JP", sans-serif;
   --max: 1160px;
   --scene-image: url("assets/threshold-room.png");
   --scene-position: 50% 42%;
@@ -59,8 +61,7 @@ body {
     linear-gradient(90deg, var(--scene-wash) 0 10%, transparent 10% 87%, var(--scene-edge) 87%),
     linear-gradient(180deg, var(--paper-soft), var(--paper));
   color: var(--ink);
-  font-family:
-    "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
+  font-family: var(--font-display);
   font-synthesis: none;
   letter-spacing: 0;
   text-rendering: optimizeLegibility;
@@ -98,7 +99,7 @@ a {
   padding: 10px 14px;
   background: var(--ink);
   color: var(--paper-soft);
-  font-family: "Hiragino Sans", "Yu Gothic", "YuGothic", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.9rem;
   transform: translateY(-160%);
   transition: transform 160ms ease;
@@ -353,7 +354,7 @@ h1 span {
 
 .lead {
   max-width: 480px;
-  font-family: "Hiragino Sans", "Yu Gothic", "YuGothic", sans-serif;
+  font-family: var(--font-body);
   font-size: clamp(1rem, 1.45vw, 1.16rem);
   line-height: 1.9;
 }
@@ -369,7 +370,7 @@ h1 span {
   border-top: 1px solid var(--line-strong);
   border-bottom: 1px solid var(--line-strong);
   padding: 18px 0;
-  font-family: "Hiragino Sans", "Yu Gothic", "YuGothic", sans-serif;
+  font-family: var(--font-body);
   font-size: clamp(0.9rem, 1.2vw, 1rem);
   line-height: 1.9;
 }
@@ -420,7 +421,7 @@ html body.home .site-header {
 
 .hero h1,
 .guide h2 {
-  font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
+  font-family: var(--font-display);
   font-weight: 500;
 }
 
@@ -468,7 +469,7 @@ html body.home .site-header {
   padding: 0;
   border-bottom: 1px solid var(--line);
   list-style: none;
-  font-family: "Hiragino Sans", "Yu Gothic", "YuGothic", sans-serif;
+  font-family: var(--font-body);
 }
 
 .rooms li {
@@ -559,7 +560,7 @@ html body.home .site-header {
   display: grid;
   gap: 0;
   margin: 0;
-  font-family: "Hiragino Sans", "Yu Gothic", "YuGothic", sans-serif;
+  font-family: var(--font-body);
 }
 
 .profile-list div {
@@ -586,7 +587,7 @@ html body.home .site-header {
   margin-top: 28px;
   border-top: 1px solid var(--line-strong);
   border-bottom: 1px solid var(--line-strong);
-  font-family: "Hiragino Sans", "Yu Gothic", "YuGothic", sans-serif;
+  font-family: var(--font-body);
 }
 
 .profile-more summary {
@@ -693,7 +694,7 @@ html body.home .site-header {
   min-height: 92px;
   padding: 20px 0;
   border-bottom: 1px solid var(--line);
-  font-family: "Hiragino Sans", "Yu Gothic", "YuGothic", sans-serif;
+  font-family: var(--font-body);
 }
 
 .record-list a::after {
@@ -746,7 +747,7 @@ html body.home .site-header {
 .music-reading {
   margin-bottom: 22px;
   color: #819da8;
-  font-family: "Hiragino Sans", "Yu Gothic", "YuGothic", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.84rem;
   letter-spacing: 0.14em;
 }
@@ -754,7 +755,7 @@ html body.home .site-header {
 .music-description {
   max-width: 34em;
   color: var(--muted);
-  font-family: "Hiragino Sans", "Yu Gothic", "YuGothic", sans-serif;
+  font-family: var(--font-body);
   line-height: 1.9;
   text-wrap: pretty;
 }
@@ -788,7 +789,7 @@ html body.home .site-header {
   max-width: 52rem;
   margin: 0;
   border-top: 1px solid var(--line-strong);
-  font-family: "Hiragino Sans", "Yu Gothic", "YuGothic", sans-serif;
+  font-family: var(--font-body);
 }
 
 .likes-list div {
@@ -858,7 +859,7 @@ html body.home .site-header {
   padding: 8px 12px;
   background: var(--paper-soft);
   color: rgba(35, 35, 34, 0.66);
-  font-family: "Hiragino Sans", "Yu Gothic", "YuGothic", sans-serif;
+  font-family: var(--font-body);
   font-size: 0.78rem;
   line-height: 1.7;
 }
@@ -1170,7 +1171,7 @@ body.observation-mode .section-link {
   border-top: 1px solid rgba(142, 49, 45, 0.36);
   padding-top: 18px;
   color: rgba(35, 35, 34, 0.72);
-  font-family: "Hiragino Sans", "Yu Gothic", "YuGothic", sans-serif;
+  font-family: var(--font-body);
   font-size: clamp(1rem, 1.7vw, 1.28rem);
   line-height: 1.95;
 }
@@ -1195,7 +1196,7 @@ body.observation-mode .section-link {
 .boundary-text p {
   position: relative;
   max-width: 39em;
-  font-family: "Hiragino Sans", "Yu Gothic", "YuGothic", sans-serif;
+  font-family: var(--font-body);
   font-size: clamp(1rem, 1.28vw, 1.08rem);
   line-height: 2.28;
   counter-increment: boundary-paragraph;
@@ -1225,7 +1226,7 @@ body.observation-mode .section-link {
   border-bottom: 1px solid rgba(142, 49, 45, 0.2);
   padding: 1.2em 0;
   color: #25231f;
-  font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
+  font-family: var(--font-display);
   font-size: clamp(1.35rem, 2.2vw, 1.85rem);
   line-height: 1.78;
 }
@@ -1349,7 +1350,7 @@ body.observation-mode .section-link {
   z-index: 1;
   grid-column: 1;
   max-width: 34em;
-  font-family: "Hiragino Sans", "Yu Gothic", "YuGothic", sans-serif;
+  font-family: var(--font-body);
   font-size: clamp(1rem, 1.4vw, 1.12rem);
   line-height: 1.95;
 }
@@ -1364,7 +1365,7 @@ body.observation-mode .section-link {
   border-top: 1px solid var(--line-strong);
   border-left: 1px solid var(--line);
   background: rgba(251, 248, 245, 0.62);
-  font-family: "Hiragino Sans", "Yu Gothic", "YuGothic", sans-serif;
+  font-family: var(--font-body);
 }
 
 .toybox-index a {
@@ -1395,6 +1396,12 @@ body.observation-mode .section-link {
   scroll-margin-top: 96px;
   border-top: 1px solid var(--line-strong);
   background: rgba(251, 248, 245, 0.42);
+}
+
+.toybox-category > p {
+  padding: 12px 0 4px;
+  color: var(--muted);
+  font-family: var(--font-body);
 }
 
 .wide-category {
@@ -1433,7 +1440,7 @@ body.observation-mode .section-link {
   gap: 0;
   margin: 0;
   padding: 0;
-  font-family: "Hiragino Sans", "Yu Gothic", "YuGothic", sans-serif;
+  font-family: var(--font-body);
   list-style: none;
 }
 
